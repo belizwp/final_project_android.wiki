@@ -27,9 +27,12 @@ width="200">
 * ที่หน้า preview จะทำการซ่อนรายละเอียดหรือเมนูให้มากที่สุด เพื่อที่ผู้ใช้จะได้ชมรายละเอียดภาพได้เต็มที่
 
 ## Unsplash API ที่ใช้
-### Base url
+### Base API url
 `https://api.unsplash.com/`
-### ดึง Photo List
+
+***
+
+### Photo list
 `GET /photos`\
 params : page, per_page, oder_by\
 ตัวอย่าง response
@@ -54,7 +57,9 @@ params : page, per_page, oder_by\
 ]
 ```
 
-### ดึง Collection List
+***
+
+### Collection list
 `GET /collections`\
 params : page, per_page\
 ตัวอย่าง response
@@ -76,6 +81,66 @@ params : page, per_page\
   },
   // ... more Collections ...
 ]
+```
+
+***
+
+### Search photos
+`GET /search/photos`\
+params : query, page, per_page, collections\
+ตัวอย่าง response
+```
+{
+  "total": 133,
+  "total_pages": 7,
+  "results": [
+    {
+      "id": "eOLpJytrbsQ",
+      "created_at": "2014-11-18T14:35:36-05:00",
+      "width": 4000,
+      "height": 3000,
+      "color": "#A7A2A1",
+      "likes": 286,
+      "liked_by_user": false,
+      "description": "A man drinking a coffee.",
+      "user": {...},
+      "current_user_collections": [],
+      "urls": {...},
+      "links": {...}
+    },
+    // more photos ...
+  ]
+}
+```
+
+***
+
+### Search collections
+`GET /search/collections`\
+params : query, page, per_page\
+ตัวอย่าง response
+```
+{
+  "total": 237,
+  "total_pages": 12,
+  "results": [
+    {
+      "id": 193913,
+      "title": "Office",
+      "description": null,
+      "published_at": "2016-04-15T21:05:44-04:00",
+      "curated": false,
+      "featured": true,
+      "total_photos": 60,
+      "private": false,
+      "share_key": "79ec77a237f014935eddc774f6aac1cd",
+      "cover_photo": {...},
+      "user": {...},
+      "links": {...}
+    },
+    // more collections...
+  ]
+}
 ```
 
 ## Review

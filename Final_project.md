@@ -7,7 +7,7 @@
 
 ## Design
 ### Theme
-ออกแนว Material + Flat ตาม Youtube
+ออกแนว Material + Flat เหลี่ยมๆ ตาม Youtube
 สีหลักใช้เป็นสีขาว เพราะจะทำให้ผู้ใช้โฟกัสที่รายละเอียดของรูปได้ชัดเจนขึ้น และเป็นการอ้างอิงถึง unsplash
 ### Layout
 <img src="https://github.com/belizwp/final_project_android/blob/master/wiki/images/device-2017-11-18-124706.png" width="200">
@@ -26,7 +26,58 @@ width="200">
 * การแสดงรูปทั้งในหน้ารายการ หรือหน้าpreview จะใช้อัตราส่วนที่ 16:9 แนวตั้ง ซึ่งเป็นอัตราส่วนของหน้าจอมือถือส่วนใหญ่ และเป็นการ preview คร่าวๆว่าภาพจะเป็นยังไง หากนำมาตั้งเป็นพื้นหลัง
 * ที่หน้า preview จะทำการซ่อนรายละเอียดหรือเมนูให้มากที่สุด เพื่อที่ผู้ใช้จะได้ชมรายละเอียดภาพได้เต็มที่
 
-## Unsplash API
+## Unsplash API ที่ใช้
+### Base url
+`https://api.unsplash.com/`
+### ดึง Photo List
+`GET /photos`\
+params : page, per_page, oder_by\
+ตัวอย่าง response
+```
+[
+  {
+    "id": "LBI7cgq3pbM",
+    "created_at": "2016-05-03T11:00:28-04:00",
+    "updated_at": "2016-07-10T11:00:01-05:00",
+    "width": 5245,
+    "height": 3497,
+    "color": "#60544D",
+    "likes": 12,
+    "liked_by_user": false,
+    "description": "A man drinking a coffee.",
+    "user": {...},
+    "current_user_collections": [...],
+    "urls": {...},
+    "links": {...}
+  },
+  // ... more photos
+]
+```
+
+### ดึง Collection List
+`GET /collections`\
+params : page, per_page\
+ตัวอย่าง response
+```
+[
+  {
+    "id": 296,
+    "title": "I like a man with a beard.",
+    "description": "Yeah even Santa...",
+    "published_at": "2016-01-27T18:47:13-05:00",
+    "updated_at": "2016-07-10T11:00:01-05:00",
+    "curated": false,
+    "total_photos": 12,
+    "private": false,
+    "share_key": "312d188df257b957f8b86d2ce20e4766",
+    "cover_photo": {...},
+    "user": {...},
+    "links": {...}
+  },
+  // ... more Collections ...
+]
+```
+
 ## Review
 ## Testing
 ## Download

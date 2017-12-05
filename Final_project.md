@@ -144,7 +144,7 @@ params : query, page, per_page\
 ```
 
 ## Presentation
-coming soon...
+[Presentation Video](https://youtu.be/t2flKFoOa78)
 ## Review
 [Review Video](https://youtu.be/w1__QVW3774)
 ## Testing
